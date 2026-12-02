@@ -9,8 +9,12 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - uses: android-actions/setup-android@v3
-      - run: gradle wrapper --gradle-version 8.5 && chmod +x gradlew && ./gradlew assembleDebug
+      - name: Clean BOM and Build APK
+        run: |
+          find . -type f \( -name "*.gradle" -o -name "*.xml" -o -name "*.kt" -o -name "*.properties" \) -exec sed -i '1s/^\xEF\xBB\xBF//' {} +
+          gradle wrapper --gradle-version 8.5
+          chmod +x gradlew
+          ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: MellLauncher-debug
